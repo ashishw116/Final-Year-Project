@@ -283,22 +283,45 @@ body::before {
   border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
+  gap: 8px;
+  padding: 8px 8px 28px 8px;
   overflow-y: auto;
   overflow-x: hidden;
   z-index: 500;
+  scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: rgba(6, 182, 212, 0.25) transparent;
+  scrollbar-color: rgba(6, 182, 212, 0.45) rgba(255, 255, 255, 0.04);
 }
 
-.sidebar::-webkit-scrollbar { width: 3px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-.sidebar::-webkit-scrollbar-thumb { background: rgba(6, 182, 212, 0.25); border-radius: 2px; }
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.45);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.8);
+}
 
 .right-sidebar {
   border-right: none;
   border-left: 1px solid var(--border-color);
+  scrollbar-color: rgba(244, 63, 94, 0.5) rgba(255, 255, 255, 0.04);
+}
+
+.right-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(244, 63, 94, 0.5);
+}
+.right-sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-crimson);
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
 }
 
 /* ── Cards ───────────────────────────────────────────────────── */

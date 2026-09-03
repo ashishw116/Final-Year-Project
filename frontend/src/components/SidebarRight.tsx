@@ -66,10 +66,10 @@ export const SidebarRight: React.FC<SidebarRightProps> = ({
       {/* ── Suspect Leaderboard ── */}
       <div className="card highlight-crimson">
         <div className="card-header">
-          <h3><ShieldAlert size={13} className="text-crimson" /> Suspect Ranking</h3>
+          <h3><ShieldAlert size={13} className="text-crimson" /> Suspect Ranking ({vessels.length})</h3>
           <span className="badge badge-crimson">AIS Match</span>
         </div>
-        <div className="card-body">
+        <div className="card-body" style={{ maxHeight: '220px', overflowY: 'auto', paddingRight: '6px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {vessels.map(v => (
               <div
