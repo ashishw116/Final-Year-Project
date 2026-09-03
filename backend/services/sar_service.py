@@ -12,6 +12,10 @@ class SARService:
             perimeter = 36.2
             volume = 280000.0
             age = 8.2
+            confidence = 91.3
+            sensor_mode = "IW Dual-Pol VV+VH"
+            acquisition_time = "2026-08-29 14:15:00 UTC"
+            pass_direction = "Ascending"
             coords = [
                 [72.4300, 21.3300],
                 [72.4480, 21.3380],
@@ -30,6 +34,10 @@ class SARService:
             perimeter = 48.5
             volume = 410000.0
             age = 11.5
+            confidence = 88.6
+            sensor_mode = "IW Dual-Pol VV+VH"
+            acquisition_time = "2026-08-28 06:45:00 UTC"
+            pass_direction = "Descending"
             coords = [
                 [72.6200, 10.5900],
                 [72.6450, 10.6050],
@@ -40,13 +48,39 @@ class SARService:
                 [72.6150, 10.5700],
                 [72.6200, 10.5900]
             ]
-        else: # Default Mumbai High Scene
+        elif scene_id == "scene-bay-of-bengal":
+            centroid_lat, centroid_lon = 13.1400, 80.9200
+            origin_lat, origin_lon = 13.0700, 80.8400
+            area = 18.74
+            perimeter = 31.8
+            volume = 240000.0
+            age = 9.8
+            confidence = 96.1
+            sensor_mode = "IW Dual-Pol VV+VH"
+            acquisition_time = "2026-08-27 11:20:00 UTC"
+            pass_direction = "Descending"
+            coords = [
+                [80.9000, 13.1500],
+                [80.9200, 13.1600],
+                [80.9400, 13.1550],
+                [80.9500, 13.1400],
+                [80.9400, 13.1280],
+                [80.9200, 13.1200],
+                [80.9050, 13.1300],
+                [80.8950, 13.1430],
+                [80.9000, 13.1500]
+            ]
+        else:  # Default Mumbai High Scene
             centroid_lat, centroid_lon = 18.9142, 72.4815
             origin_lat, origin_lon = 18.8650, 72.3920
             area = 14.82
             perimeter = 28.4
             volume = 185000.0
             age = 6.4
+            confidence = 94.7
+            sensor_mode = "IW Dual-Pol VV+VH"
+            acquisition_time = "2026-08-30 09:30:00 UTC"
+            pass_direction = "Descending"
             coords = [
                 [72.4600, 18.9250],
                 [72.4780, 18.9320],
@@ -68,7 +102,7 @@ class SARService:
             "properties": {
                 "scene_id": scene_id,
                 "area_km2": area,
-                "sensor": "Sentinel-1A C-SAR IW Dual-Pol"
+                "sensor": f"Sentinel-1A C-SAR {sensor_mode}"
             }
         }
 
@@ -81,5 +115,9 @@ class SARService:
             centroid_lon=centroid_lon,
             origin_lat=origin_lat,
             origin_lon=origin_lon,
-            geojson_polygon=geojson
+            geojson_polygon=geojson,
+            confidence_score=confidence,
+            sensor_mode=sensor_mode,
+            acquisition_time=acquisition_time,
+            pass_direction=pass_direction
         )

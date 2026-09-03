@@ -8,6 +8,10 @@ export interface SlickGeometry {
   origin_lat: number;
   origin_lon: number;
   geojson_polygon: any;
+  confidence_score?: number;
+  sensor_mode?: string;
+  acquisition_time?: string;
+  pass_direction?: string;
 }
 
 export interface TrajectoryPoint {
@@ -37,6 +41,9 @@ export interface AISVesselTrack {
   speed_anomaly: string;
   path: [number, number][];
   current_pos: [number, number];
+  ais_gap_flag?: boolean;
+  ais_gap_window?: string;
+  risk_level?: string;
 }
 
 export interface SuspectScoreResponse {
@@ -59,6 +66,34 @@ export interface DossierReport {
   current_draught: string;
   distance_at_origin: string;
   suspect_score: number;
+  risk_level?: string;
   formula_breakdown: string;
   chain_of_custody: string;
+  ais_gap_flag?: boolean;
+  ais_gap_window?: string;
+}
+
+export interface LiveAlert {
+  id: string;
+  severity: string;
+  type: string;
+  message: string;
+  timestamp: string;
+  vessel_name?: string | null;
+}
+
+export interface AlertFeedResponse {
+  total_alerts: number;
+  alerts: LiveAlert[];
+}
+
+export interface DashboardStats {
+  total_vessels_tracked: number;
+  active_alerts: number;
+  slick_area_km2: number;
+  detection_confidence: number;
+  ais_gap_vessels: number;
+  origin_lat: number;
+  origin_lon: number;
+  hindcast_accuracy_km: number;
 }

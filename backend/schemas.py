@@ -15,6 +15,10 @@ class SlickGeometry(BaseModel):
     origin_lat: float
     origin_lon: float
     geojson_polygon: Dict[str, Any]
+    confidence_score: float = 94.7
+    sensor_mode: str = "IW Dual-Pol VV+VH"
+    acquisition_time: str = "2026-08-30 09:30:00 UTC"
+    pass_direction: str = "Descending"
 
 class DriftSimulationRequest(BaseModel):
     start_lat: float = 18.9142
@@ -50,6 +54,9 @@ class AISVesselTrack(BaseModel):
     speed_anomaly: str
     path: List[List[float]]
     current_pos: List[float]
+    ais_gap_flag: bool = False
+    ais_gap_window: str = "N/A"
+    risk_level: str = "LOW"
 
 class SuspectScoreResponse(BaseModel):
     total_tracked: int
@@ -70,5 +77,30 @@ class DossierReport(BaseModel):
     current_draught: str
     distance_at_origin: str
     suspect_score: float
+    risk_level: str = "CRITICAL"
     formula_breakdown: str
     chain_of_custody: str
+    ais_gap_flag: bool = False
+    ais_gap_window: str = "N/A"
+
+class LiveAlert(BaseModel):
+    id: str
+    severity: str  # CRITICAL, HIGH, MEDIUM, LOW
+    type: str
+    message: str
+    timestamp: str
+    vessel_name: Optional[str] = None
+
+class AlertFeedResponse(BaseModel):
+    total_alerts: int
+    alerts: List[LiveAlert]
+
+class DashboardStats(BaseModel):
+    total_vessels_tracked: int
+    active_alerts: int
+    slick_area_km2: float
+    detection_confidence: float
+    ais_gap_vessels: int
+    origin_lat: float
+    origin_lon: float
+    hindcast_accuracy_km: float
