@@ -178,29 +178,29 @@ export const MapView: React.FC<MapViewProps> = ({
   }, [isPlaying, setDriftHours]);
 
   return (
-    <section class="map-view-container">
+    <section className="map-view-container">
       <div id="map" ref={mapContainerRef}></div>
 
       {/* Floating Legend Overlay */}
-      <div class="map-floating-overlay">
-        <div class="map-legend">
-          <div class="legend-title">GIS Layers Legend</div>
-          <div class="legend-item"><span class="legend-color color-slick"></span><span>SAR Slick Mask</span></div>
-          <div class="legend-item"><span class="legend-color color-hindcast"></span><span>RK4 Hindcast Path</span></div>
-          <div class="legend-item"><span class="legend-color color-culprit"></span><span>Suspect Trajectory</span></div>
+      <div className="map-floating-overlay">
+        <div className="map-legend">
+          <div className="legend-title">GIS Layers Legend</div>
+          <div className="legend-item"><span className="legend-color color-slick"></span><span>SAR Slick Mask</span></div>
+          <div className="legend-item"><span className="legend-color color-hindcast"></span><span>RK4 Hindcast Path</span></div>
+          <div className="legend-item"><span className="legend-color color-culprit"></span><span>Suspect Trajectory</span></div>
         </div>
       </div>
 
       {/* Playback Control Toolbar */}
-      <div class="map-playback-bar">
-        <button class="btn-icon" onClick={() => setIsPlaying(true)} title="Play Drift Simulation">
+      <div className="map-playback-bar">
+        <button className="btn-icon" onClick={() => setIsPlaying(true)} title="Play Drift Simulation">
           <Play size={16} />
         </button>
-        <button class="btn-icon" onClick={() => setIsPlaying(false)} title="Pause Simulation">
+        <button className="btn-icon" onClick={() => setIsPlaying(false)} title="Pause Simulation">
           <Pause size={16} />
         </button>
-        <div class="playback-status" style={{ fontSize: '0.78rem' }}>
-          <span class="status-dot pulsing"></span>
+        <div className="playback-status" style={{ fontSize: '0.78rem' }}>
+          <span className="status-dot pulsing"></span>
           <span>SIMULATION: <strong>{driftHours < 0 ? `Hindcasting back to T${driftHours.toFixed(1)}h` : `Forecasting to T+${driftHours.toFixed(1)}h`}</strong></span>
         </div>
       </div>

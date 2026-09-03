@@ -67,14 +67,14 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div class="app-container">
+    <div className="app-container">
       <Header
         onOpenApiModal={() => setIsApiModalOpen(true)}
         onOpenDossierModal={handleOpenDossier}
         onRecenterMap={handleRecenterMap}
       />
 
-      <main class="workspace">
+      <main className="workspace">
         <SidebarLeft
           geometry={geometry}
           selectedScene={selectedScene}

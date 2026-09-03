@@ -18,15 +18,15 @@ export const SidebarRight: React.FC<SidebarRightProps> = ({
   const topVessel = vessels.find(v => v.id === selectedVesselId) || vessels[0];
 
   return (
-    <aside class="sidebar right-sidebar">
+    <aside className="sidebar right-sidebar">
       {/* Suspect Leaderboard */}
-      <div class="card panel-card highlight-crimson">
-        <div class="card-header">
-          <h3><ShieldAlert size={16} class="text-crimson" /> Suspect Vessel Ranking Matrix</h3>
-          <span class="badge badge-crimson">AIS Spatiotemporal Match</span>
+      <div className="card panel-card highlight-crimson">
+        <div className="card-header">
+          <h3><ShieldAlert size={16} className="text-crimson" /> Suspect Vessel Ranking Matrix</h3>
+          <span className="badge badge-crimson">AIS Spatiotemporal Match</span>
         </div>
-        <div class="card-body">
-          <div class="suspect-list" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <div className="card-body">
+          <div className="suspect-list" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {vessels.map(v => (
               <div
                 key={v.id}
@@ -38,7 +38,7 @@ export const SidebarRight: React.FC<SidebarRightProps> = ({
                   border: `1px solid ${v.id === selectedVesselId ? '#f43f5e' : 'var(--border-color)'}`,
                   cursor: 'pointer',
                   display: 'flex',
-                  justify-content: 'space-between',
+                  justifyContent: 'space-between',
                   alignItems: 'center'
                 }}
               >
@@ -58,21 +58,21 @@ export const SidebarRight: React.FC<SidebarRightProps> = ({
       </div>
 
       {/* Culprit Telemetry & Chart */}
-      <div class="card panel-card">
-        <div class="card-header">
-          <h3><Activity size={16} class="text-cyan" /> Top Culprit Telemetry</h3>
+      <div className="card panel-card">
+        <div className="card-header">
+          <h3><Activity size={16} className="text-cyan" /> Top Culprit Telemetry</h3>
         </div>
-        <div class="card-body">
+        <div className="card-body">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-              <Ship size={20} class="text-crimson" />
+              <Ship size={20} className="text-crimson" />
               <div>
                 <h4 style={{ fontSize: '0.85rem' }}>{topVessel?.name || 'MV Pacific Trader'}</h4>
-                <span class="font-mono text-muted" style={{ fontSize: '0.7rem' }}>IMO: {topVessel?.imo || '9845210'} | {topVessel?.type}</span>
+                <span className="font-mono text-muted" style={{ fontSize: '0.7rem' }}>IMO: {topVessel?.imo || '9845210'} | {topVessel?.type}</span>
               </div>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <span class="font-mono text-crimson" style={{ fontSize: '1.1rem', fontWeight: 800 }}>{topVessel?.score || 94.2}%</span>
+              <span className="font-mono text-crimson" style={{ fontSize: '1.1rem', fontWeight: 800 }}>{topVessel?.score || 94.2}%</span>
             </div>
           </div>
 
@@ -89,16 +89,16 @@ export const SidebarRight: React.FC<SidebarRightProps> = ({
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.72rem', marginBottom: '12px' }}>
             <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <CheckCircle2 size={14} class="text-crimson" />
+              <CheckCircle2 size={14} className="text-crimson" />
               <span>Passed <strong>{topVessel?.dist_at_origin || '0.38 km'}</strong> from calculated origin point.</span>
             </div>
             <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <CheckCircle2 size={14} class="text-crimson" />
+              <CheckCircle2 size={14} className="text-crimson" />
               <span>{topVessel?.speed_anomaly || 'SOG dropped during origin window'}</span>
             </div>
           </div>
 
-          <button class="btn btn-full btn-crimson" onClick={onOpenDossier}>
+          <button className="btn btn-full btn-crimson" onClick={onOpenDossier}>
             <FileText size={16} /> Open Full Forensic Dossier
           </button>
         </div>

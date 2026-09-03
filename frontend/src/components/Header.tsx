@@ -9,51 +9,51 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onOpenApiModal, onOpenDossierModal, onRecenterMap }) => {
   return (
-    <header class="top-header">
-      <div class="brand-badge">
-        <div class="logo-icon">
+    <header className="top-header">
+      <div className="brand-badge">
+        <div className="logo-icon">
           <Waves size={22} />
         </div>
-        <div class="brand-text">
-          <h1>ASOSS <span class="badge-ntro">NTRO COMMAND</span></h1>
-          <p class="subtitle">Autonomous Satellite Oil Spill Sentinel & AIS Vessel Correlation Engine</p>
+        <div className="brand-text">
+          <h1>ASOSS <span className="badge-ntro">NTRO COMMAND</span></h1>
+          <p className="subtitle">Autonomous Satellite Oil Spill Sentinel & AIS Vessel Correlation Engine</p>
         </div>
       </div>
 
-      <div class="header-metrics">
-        <div class="metric-pill">
-          <Satellite size={18} class="text-cyan" />
+      <div className="header-metrics">
+        <div className="metric-pill">
+          <Satellite size={18} className="text-cyan" />
           <div>
-            <span class="pill-label">Satellite Feed</span>
-            <span class="pill-val">Sentinel-1 C-SAR</span>
+            <span className="pill-label">Satellite Feed</span>
+            <span className="pill-val">Sentinel-1 C-SAR</span>
           </div>
         </div>
 
-        <div class="metric-pill">
-          <Radio size={18} class="text-emerald" />
+        <div className="metric-pill">
+          <Radio size={18} className="text-emerald" />
           <div>
-            <span class="pill-label">AIS Stream</span>
-            <span class="pill-val">Active (142 Vessels)</span>
+            <span className="pill-label">AIS Stream</span>
+            <span className="pill-val">Active (142 Vessels)</span>
           </div>
         </div>
 
-        <div class="metric-pill alert-pill">
-          <AlertTriangle size={18} class="text-crimson" />
+        <div className="metric-pill alert-pill">
+          <AlertTriangle size={18} className="text-crimson" />
           <div>
-            <span class="pill-label">Alert Status</span>
-            <span class="pill-val text-crimson">HIGH PROBABILITY</span>
+            <span className="pill-label">Alert Status</span>
+            <span className="pill-val text-crimson">HIGH PROBABILITY</span>
           </div>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button class="btn btn-outline" onClick={onOpenApiModal}>
-          <Network size={16} class="text-cyan" /> Live APIs & Data Feeds
+      <div className="header-actions">
+        <button className="btn btn-outline" onClick={onOpenApiModal}>
+          <Network size={16} className="text-cyan" /> Live APIs & Data Feeds
         </button>
-        <button class="btn btn-outline" onClick={onRecenterMap}>
+        <button className="btn btn-outline" onClick={onRecenterMap}>
           <Crosshair size={16} /> Recenter Map
         </button>
-        <button class="btn btn-primary" onClick={onOpenDossierModal}>
+        <button className="btn btn-primary" onClick={onOpenDossierModal}>
           <FileCheck2 size={16} /> Export NTRO Forensic Dossier
         </button>
       </div>
