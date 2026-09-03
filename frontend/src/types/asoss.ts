@@ -97,3 +97,14 @@ export interface DashboardStats {
   origin_lon: number;
   hindcast_accuracy_km: number;
 }
+
+export interface AISStreamStatus {
+  status: string;
+  connected: boolean;
+  api_key_configured: boolean;
+  messages_received: number;
+  vessels_tracked: number;
+  last_ping_utc?: string;
+  bounding_box: number[][];
+  endpoint: string;
+}

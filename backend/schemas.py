@@ -104,3 +104,17 @@ class DashboardStats(BaseModel):
     origin_lat: float
     origin_lon: float
     hindcast_accuracy_km: float
+
+class AISStreamStatusResponse(BaseModel):
+    status: str
+    connected: bool
+    api_key_configured: bool
+    messages_received: int
+    vessels_tracked: int
+    last_ping_utc: Optional[str] = None
+    bounding_box: List[List[float]] = [[17.5, 71.0], [20.5, 74.5]]
+    endpoint: str = "wss://stream.aisstream.io/v0/stream"
+
+class AISConnectRequest(BaseModel):
+    api_key: str
+    bounding_box: Optional[List[List[float]]] = None

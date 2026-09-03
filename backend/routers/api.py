@@ -27,6 +27,23 @@ def correlate_ais_tracks():
     """Correlate AIS transponder tracks against the calculated spill origin and return ranked suspects."""
     return AISService.correlate_suspects()
 
+@router.get("/ais/stream/status")
+def get_ais_stream_status():
+    """Return live AISStream.io connection telemetry, messages count, and vessel count."""
+    return AISService.get_stream_status()
+
+@router.post("/ais/stream/connect")
+async def connect_ais_stream(api_key: str = "", bounding_box: str = ""):
+    """Connect to live AISStream.io WebSocket with API key."""
+    bbox = None
+    if bounding_box:
+        try:
+            import json
+            bbox = json.loads(bounding_box)
+        except Exception:
+            pass
+    return await AISService.connect_stream(api_key, bbox)
+
 @router.get("/dossier/{vessel_id}", response_model=DossierReport)
 def get_forensic_dossier(vessel_id: str):
     """Generate and return the full NTRO maritime forensic evidence dossier for a given vessel."""
