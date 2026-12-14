@@ -34,7 +34,7 @@
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   --header-height: 62px;
-  --sidebar-width: 272px;
+  --sidebar-width: 290px;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -177,7 +177,7 @@ body::before {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 280px;
+  max-width: 480px;
 }
 
 /* Header metrics */
@@ -620,6 +620,31 @@ input[type="range"]::-webkit-slider-thumb:hover {
   box-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
 }
 
+/* Stat cards */
+.stat-card {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 0.54rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 /* ── Coordinates grid ────────────────────────────────────────── */
 .coords-grid {
   display: grid;
@@ -984,4 +1009,53 @@ input[type="range"]::-webkit-slider-thumb:hover {
   text-transform: uppercase;
   letter-spacing: 0.8px;
   padding: 3px 0;
+}
+
+/* ── Print / PDF Dossier Export ──────────────────────────────── */
+@media print {
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: auto !important;
+  }
+
+  body::before,
+  .top-header,
+  .workspace,
+  .toast-container,
+  .no-print {
+    display: none !important;
+  }
+
+  .dossier-print-root {
+    position: static !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    display: block !important;
+  }
+
+  .dossier-print-root .modal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .dossier-print-root .modal-body {
+    overflow: visible !important;
+  }
+
+  .dossier-print-root .dossier-table td,
+  .dossier-print-root .formula-box,
+  .dossier-print-root p {
+    color: #1e293b !important;
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
 }
